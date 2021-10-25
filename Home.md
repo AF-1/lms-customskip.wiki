@@ -1,9 +1,43 @@
 # Custom Skip wiki
 
-## Filter sets and filter items
-
-"Skip artist XY" or "skip short tracks" are filter rules/*items* and they are grouped in filter **sets**.
+Filter rules/*items* like "Skip artist XY" or "skip short tracks" are grouped in filter **sets**.
 <br><br>
 
 ## Primary and secondary filter sets
 
+### Primary filter set
+
+Using the web UI you can set a **primary** filter set (by clicking on the name of a filter set) that will *always* filter tracks (not just in dynamic playlists). The name of the currently active primary filter set is displayed at the top.<br>
+Since the *primary* filter set will always filter tracks you'll want to include only a few very general filter rules/items like *filter all tracks shorter than 90 seconds* or *filter all tracks with the word never in their comment tag*.<br>
+
+CLI commands to enable/disable the primary filter set:<br>
+- `customskip setfilter defaultfilterset.cs.xml` to enable the filter set called *defaultfilterset.cs.xml*
+- `customskip clearfilter` to disable the primary filter set.<br>
+
+Please note:
+- Changing or disabling the *primary* filter set will also **disable** any active *secondary* filter set!
+- You have to use the **complete *file* name** (incl. the file extension **.cs.xml**).
+- The file name is **case-sensitive**. CustomSkip would consider ***TEST**.cs.xml* and ***test**.cs.xml* two different filter sets.
+<br><br>
+
+### Secondary filter set
+You can enable a **second(ary) filter set** whose rules will be evaluated/executed **in addition to the rules of the active primary filter set**. Secondary CustomSkip filter sets are enabled/disabled with a CLI command followed by the filename of the secondary filter set:<br>
+
+- `customskip setsecondaryfilter TEST.cs.xml` will enable the filter set *TEST.cs.xml*
+- `customskip clearsecondaryfilter TEST.cs.xml` will disable the secondary filter set for a client.
+<br><br>
+
+**Important: Primary and secondary filter sets are *client-specific***. You can enabled different primary and secondary filter sets for different clients. Therefore you'll have to prefix all CLI commands with the client's ID (MAC address). Dynamic playlists parameters (see below) will add the client ID automatically.
+<br><br>
+
+## Dynamic Playlists version 3+
+
+Dynamic playlists can use the `PlaylistStartAction` and `PlaylistStopAction` parameters to execute the one of the above CLI commands when a dynamic playlist is started or stopped.<br>
+It's used to enable or disable a **secondary** CustomSkip filter set to filter tracks at playtime. Selecting a Customkip filter set in the SQPlayList plugin does the exact same thing: add these 2 parameters to make CustomSkip enable/disable the selected (secondary) filter set.<br>
+
+*Example:*<br>
+
+    -- PlaylistStartAction1:cli:customskip setsecondaryfilter TEST.cs.xml
+    -- PlaylistStopAction1:cli:customskip clearsecondaryfilter
+
+The `PlaylistStopAction` parameter to disable to selected (secondary) CustomSkip filter set is executed **as soon as the Dynamic Playlists plugin stops** adding new songs and is no longer '*active*'. So if DPL can't find more tracks matching your search criteria it stops being 'active' and disables the secondary filter on exiting. The remaining unplayed songs in your client playlist will no longer be filtered by the secondary CustomSkip filter set because DPL disabled it on exiting. If that happens a lot to you I recommend setting the DPL preference *max. number of unplayed tracks* to a low number so DPL doesn't stop and disable the secondary CS filter too soon.<br>
