@@ -1,6 +1,6 @@
 # Custom Skip wiki
 
-Filter **items** (= filter rules) like "Skip artist XY" or "Skip short tracks" are grouped in filter **sets** (= group of filter rules).
+Filter **rules** like "Skip artist XY" or "Skip short tracks" are grouped in filter **sets** (= group of filter rules).
 <br><br>
 
 ## Primary and secondary filter sets
@@ -8,7 +8,7 @@ Filter **items** (= filter rules) like "Skip artist XY" or "Skip short tracks" a
 ### Primary filter set
 
 Using the web UI you can set a **primary** filter set (by clicking on the name of a filter set) that will *always* filter tracks (not just in dynamic playlists). The name of the currently active primary filter set is displayed at the top.<br>
-Since the **active *primary*** filter set will filter tracks **globally** (= always) you'll want to include only a few rather *general* filter rules/items like *filter all tracks shorter than 90 seconds* or *filter all tracks with the word never in their comment tag*.<br>
+Since the **active *primary*** filter set will filter tracks **globally** (= always) you'll want to include only a few rather *general* filter rules like *filter all tracks shorter than 90 seconds* or *filter all tracks with the word never in their comment tag*.<br>
 
 CLI commands to enable/disable the primary filter set:<br>
 - `customskip setfilter defaultfilterset.cs.xml` to enable the filter set called *defaultfilterset.cs.xml*
@@ -47,7 +47,7 @@ The `PlaylistStopAction` parameter to disable to selected (secondary) CustomSkip
 No problem. There are 2 ways:
    - Go to CustomSkip3's (web) menu and check if there's an ***active primary* filter set** enabled for your client/player. If so click on **Turn off filtering** to disable it.<br>
 
-   - There's another way: if it doesn't exist already create a filter **set** (e.g. defaultfilterset.cs.xml) **without any filter *items* (rules)** and click on its name to **make it the active *primary(!)* filter set** for your client/player. CustomSkip displays the name of the active primary filter set at the top of its web UI menu. CustomSkip will use this *empty* filter set and will not filter tracks *globally* because the filter set is empty.<br>
+   - There's another way: if it doesn't exist already create a filter **set** (e.g. defaultfilterset.cs.xml) **without any filter *rules*** and click on its name to **make it the active *primary(!)* filter set** for your client/player. CustomSkip displays the name of the active primary filter set at the top of its web UI menu. CustomSkip will use this *empty* filter set and will not filter tracks *globally* because the filter set is empty.<br>
 
 Now you can create other filter sets to select as your (secondary) CustomSkip filter set in SQLPlayList or in your custom dynamic playlist definition. The Dynamic Playlists plugin will enable the selected **secondary** filter set when your dynamic playlist is started and disable it when it's stopped.<br><br>
 Result: no filtering should happen unless the Dynamic Playlists plugin is active and you told it to enable a secondary filter set.
