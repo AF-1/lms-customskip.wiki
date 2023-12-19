@@ -31,7 +31,7 @@ You can enable a **second(ary) filter set** whose rules will be evaluated/execut
 **Important: Primary and secondary filter sets are *client-specific***. You can enable different primary and secondary filter sets for different clients. Therefore you'll have to prefix all CLI commands with the client's ID (MAC address). Dynamic playlists parameters (see below) will add the client ID automatically.
 <br><br><br><br>
 
-## Dynamic Playlists version 3+
+## Dynamic Playlists version 4+
 
 Dynamic playlists can use the `PlaylistStartAction` and `PlaylistStopAction` parameters to execute the one of the above CLI commands when a dynamic playlist is started or stopped.<br>
 It's used to enable or disable a **secondary** CustomSkip filter set to filter tracks at playtime. Selecting a Customkip filter set in the SQPlayList plugin does the exact same thing: add these 2 parameters to make CustomSkip enable/disable the selected (secondary) filter set.<br>
