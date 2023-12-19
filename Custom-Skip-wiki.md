@@ -1,5 +1,3 @@
-# Custom Skip wiki
-
 Filter **rules** like "Skip artist XY" or "Skip short tracks" are grouped in filter **sets** (= group of filter rules).
 <br><br>
 
