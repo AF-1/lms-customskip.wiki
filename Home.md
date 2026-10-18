@@ -279,4 +279,3 @@ Result: an empty `result` object. A file name is accepted but ignored.
 - **Primary vs. secondary persistence.** The primary filter set is remembered per player, also after an LMS restart. A secondary filter set enabled by an app is **not** remembered: after an LMS restart it is gone and your app has to enable it again. Only a secondary filter set enabled by a dynamic playlist is restored, see [After an LMS restart](#after-an-lms-restart).
 - **State can change behind your back.** Users can change the filter sets on the web page or the player menu, and dynamic playlists enable and disable secondary filter sets themselves. Call `filtersets` again whenever you need the current state.
 - **A successful response doesn't tell you whether tracks are skipped.** It only confirms that the filter set was enabled.
-- **Errors.** A failed request closes the HTTP connection without a JSON body. The reason is in the LMS server log.
