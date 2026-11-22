@@ -101,6 +101,8 @@ Result: no filtering should happen unless the Dynamic Playlists plugin is active
 
 This section describes the commands that apps and scripts can use to **list**, **enable** and **disable** Custom Skip filter sets through the LMS JSON-RPC interface. Filter sets and filter rules are still created, edited and deleted on the Custom Skip web page; this is not part of the API.
 
+See also: [all plugins with an external API](https://github.com/AF-1/sobras/wiki/External-API-Overview)
+
 **`filtersets` requires Custom Skip 3.7.7 or newer.** The other commands exist in older versions, too.
 
 ### 1. Basics
