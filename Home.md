@@ -2,7 +2,7 @@ Custom Skip Wiki
 ===
 <br>
 
-##[How Custom Skip works](https://github.com/AF-1/lms-customskip/wiki/How-Custom-Skip-works)
+## [How Custom Skip works](https://github.com/AF-1/lms-customskip/wiki/How-Custom-Skip-works)
 Introduction: filter sets and rules, primary and secondary filter sets, Dynamic Playlists integration, adding rules from context menus
 
 <br>
